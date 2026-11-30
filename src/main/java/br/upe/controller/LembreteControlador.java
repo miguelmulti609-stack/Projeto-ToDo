@@ -57,9 +57,5 @@ public class LembreteControlador {
             }
         }
     }
-
-    public void encerrar() {
-        agendador.shutdown();
-    }
 }
 

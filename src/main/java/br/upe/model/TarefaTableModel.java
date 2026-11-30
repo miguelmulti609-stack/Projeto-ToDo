@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
-import br.upe.gamificacao.Gamificacao;
+import br.upe.gameficacao.Gameficacao;
 import javax.swing.JOptionPane;
 
 public class TarefaTableModel extends AbstractTableModel {
@@ -101,12 +101,12 @@ public class TarefaTableModel extends AbstractTableModel {
 
         tarefa.setFinalizada(finalizada);
         if (finalizada) {
-            Gamificacao.adicionarPontos(10);
-            JOptionPane.showMessageDialog(null, "+10 pontos!\nTotal: " + Gamificacao.getPontos()
-                    + " Pontos\nPatente: " + Gamificacao.getPatente());
+            Gameficacao.adicionarPontos(10);
+            JOptionPane.showMessageDialog(null, "+10 pontos!\nTotal: " + Gameficacao.getPontos()
+                    + " Pontos\nPatente: " + Gameficacao.getPatente());
         }
         else {
-            Gamificacao.adicionarPontos(-10);
+            Gameficacao.adicionarPontos(-10);
         }
 
         if (finalizada) {
