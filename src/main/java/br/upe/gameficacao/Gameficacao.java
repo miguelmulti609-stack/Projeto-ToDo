@@ -1,10 +1,10 @@
-package br.upe.gamificacao;
+package br.upe.gameficacao;
 
 import java.io.File;
 import java.io.PrintWriter;
 import java.util.Scanner;
 
-public class Gamificacao {
+public class Gameficacao {
 
     private static int pontos = lerPontos();
 
