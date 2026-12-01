@@ -35,15 +35,17 @@ public class TelaPrincipal {
             SwingUtilities.getWindowAncestor(pnlMain).setVisible(false);
         });
 
+        lembreteControlador = new LembreteControlador(controlador);
+
         btnAdicionarTarefa.addActionListener(e -> {
             try {
                 LocalTime hora = LocalTime.parse(txtHora.getText());
-                lembreteControlador = new LembreteControlador(controlador);
+
                 DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
                 LocalDate Date = LocalDate.parse(txtData.getText(), formatador);
 
-                List<Tarefa> tarefasAtivas =
-                        controlador.getTarefaTableModel().getTarefasAtivas();
+                List<Tarefa> tarefasAtivas = controlador.getTarefaTableModel().getTarefasAtivas();
 
                 if (!Conflito.detectarConflito(duracaoTarefa, hora, tarefasAtivas, Date)) {
                     adicionarTarefa(
@@ -75,11 +77,12 @@ public class TelaPrincipal {
                 );
             }
         });
+
         chkExibirFinalizadas.addActionListener(e -> {
             boolean selecionado = ((JCheckBox) e.getSource()).isSelected();
             controlador.exibirFinalizadas(selecionado);
         });
-
+        // listener da duracao
         comboBox1.addActionListener(e -> {
             String selecionado = comboBox1.getSelectedItem().toString();
 
@@ -110,9 +113,6 @@ public class TelaPrincipal {
         tblTarefas.getColumnModel().getColumn(1).setPreferredWidth(100);
         tblTarefas.getColumnModel().getColumn(2).setMaxWidth(300);
         tblTarefas.getColumnModel().getColumn(2).setPreferredWidth(100);
-
-
-
     }
 
 
