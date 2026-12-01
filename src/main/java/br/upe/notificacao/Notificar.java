@@ -16,17 +16,9 @@ public class Notificar {
 
             URL caminho = Notificar.class.getResource("/imagens/icone.png");
 
-            if (caminho == null) {
-                throw new IllegalArgumentException("Imagem não encontrada!");
-            }
-
             Image imagem = ImageIO.read(caminho);
 
-            if (imagem == null) {
-                throw new IllegalArgumentException("Não foi possível interpretar a imagem!");
-            }
-
-            image = new TrayIcon(imagem, "ToDo");
+            image = new TrayIcon(imagem, "agenda");
             image.setImageAutoSize(true);
 
 

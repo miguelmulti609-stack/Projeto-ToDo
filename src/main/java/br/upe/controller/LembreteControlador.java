@@ -4,8 +4,6 @@ import br.upe.model.Tarefa;
 import br.upe.notificacao.Notificar;
 
 import java.time.LocalDateTime;
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.List;
 import java.util.Set;
 import java.util.HashSet;
@@ -27,7 +25,7 @@ public class LembreteControlador {
         agendador = Executors.newSingleThreadScheduledExecutor();
 
         agendador.scheduleAtFixedRate(
-                this::verificarLembretes,
+                () -> this.verificarLembretes(),
                 0,
                 30,
                 TimeUnit.SECONDS
@@ -36,7 +34,7 @@ public class LembreteControlador {
 
     private void verificarLembretes() {
 
-            LocalDateTime agora = LocalDateTime.now();
+        LocalDateTime agora = LocalDateTime.now();
 
         List<Tarefa> tarefas = controlador.getTarefaTableModel().getTarefasAtivas();
 
